@@ -124,10 +124,4 @@ export LDFLAGS="%{ldflags} -lX11"
 %install
 %make_install
 
-%if 0
-# Install the english man page
-mkdir -p %{buildroot}%{_mandir}/man1/
-install -m 0644 man/%{name}.1 %{buildroot}%{_mandir}/man1/
-%endif
-
 %find_lang %{name}
