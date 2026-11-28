@@ -1,0 +1,24 @@
+diff -rupN amsynth-2.0.0.old/configure.ac amsynth-2.0.0/configure.ac
+--- amsynth-2.0.0.old/configure.ac	2026-07-11 17:10:55.000000000 +0200
++++ amsynth-2.0.0/configure.ac	2026-10-26 11:42:14.782643534 +0100
+@@ -123,7 +123,7 @@ AS_IF([test "x$with_jack" = "xyes"], [
+ 
+ AC_ARG_WITH([lash], [AS_HELP_STRING([--with-lash], [build support for LASH])])
+ AS_IF([test "x$with_lash" = "xyes"], [
+-    PKG_CHECK_MODULES([LASH], [lash-1.0])
++    PKG_CHECK_MODULES([LASH], [liblash])
+     AC_DEFINE([WITH_LASH],, [Use this optional package])
+     with_lash="yes"
+ ], [test "x$with_lash" != "xno"], [
+diff -rupN amsynth-2.0.0.old/src/standalone/lash.c amsynth-2.0.0/src/standalone/lash.c
+--- amsynth-2.0.0.old/src/standalone/lash.c	2026-07-11 17:10:55.000000000 +0200
++++ amsynth-2.0.0/src/standalone/lash.c	2026-10-26 11:45:34.154612089 +0100
+@@ -33,7 +33,7 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ 
+-#include <lash/lash.h>
++#include <lash-1.0/lash/lash.h>
+ 
+ static lash_client_t *lash_client = NULL;
+ static lash_args_t   *lash_args   = NULL;

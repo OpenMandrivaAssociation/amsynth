@@ -1,0 +1,12 @@
+diff -rupN amsynth-2.0.0.old/data/amsynth.desktop.in amsynth-2.0.0/data/amsynth.desktop.in
+--- amsynth-2.0.0.old/data/amsynth.desktop.in	2026-07-11 17:10:55.000000000 +0200
++++ amsynth-2.0.0/data/amsynth.desktop.in	2026-10-26 11:46:48.570621475 +0100
+@@ -9,7 +9,7 @@ Comment[fr]=Synthétiseur logiciel soust
+ Type=Application
+ Categories=AudioVideo;Audio;X-Synthesis;
+ Keywords=music;synthesiser;softsynth;midi;jack;realtime;standalone;
+-Exec=@prefix@/bin/amsynth
++Exec=amsynth
+ Icon=amsynth
+ X-NSM-Capable=true
+ X-NSM-Exec=amsynth

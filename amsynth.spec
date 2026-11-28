@@ -1,22 +1,22 @@
 Summary:	Virtual-analog polyphonic synthesizer for ALSA, OSS and JACK
 Name:	amsynth
-Version:	2.0.0
+Version:	2.0.1
 Release:	1
-License:	GPLv2+
+License:	GPL-2.0-or-later
 Group:	Sound
 Url:		https://amsynth.github.io/
 Source0:	https://github.com/amsynth/amsynth/releases/download/release-%{version}/%{name}-%{version}.tar.gz
-# dropped (no longer applies): Patch0:	amsynth-2.0.0-use-ladish-instead-of-lash.patch
-# dropped (no longer applies): Patch1:	amsynth-2.0.0-fix-desktop-file.patch
-BuildRequires:	automake
-BuildRequires:	libtool-base
-BuildRequires:	slibtool
-BuildRequires:	make
+# The two patches below are needed: rediff them when updating
+Patch0:	amsynth-2.0.0-use-ladish-instead-of-lash.patch
+Patch1:	amsynth-2.0.0-fix-desktop-file.patch
 BuildRequires:	autoconf-archive
+BuildRequires:	automake
 BuildRequires:	gettext
 BuildRequires:	intltool
-# For man pages - not provided yet
-#BuildRequires:	pandoc
+BuildRequires:	libtool-base
+BuildRequires:	make
+BuildRequires:	pandoc
+BuildRequires:	slibtool
 BuildRequires:	alsa-oss-devel
 BuildRequires:	pkgconfig(alsa)
 BuildRequires:	pkgconfig(dssi)
@@ -40,7 +40,8 @@ o Reverb.
 o Lot of presets.
 
 %files -f %{name}.lang
-%doc AUTHORS COPYING NEWS README
+%license COPYING
+%doc AUTHORS CHANGELOG.md README.md
 %{_bindir}/%{name}
 %{_datadir}/%{name}
 %{_datadir}/applications/%{name}.desktop
@@ -48,6 +49,9 @@ o Lot of presets.
 %{_datadir}/appdata/*.metainfo.xml
 %{_iconsdir}/hicolor/*/apps/%{name}.png
 %{_iconsdir}/hicolor/scalable/apps/%{name}.svg
+%{_mandir}/man1/%{name}.1*
+%{_mandir}/de/man1/%{name}.1*
+%{_mandir}/fr/man1/%{name}.1*
 
 #-----------------------------------------------------------------------------
 
@@ -62,7 +66,7 @@ hosts like qtractor, ghostess, rosegarden and others.
 
 %files dssi
 %{_libdir}/dssi/%{name}_dssi.so
-%{_libdir}/dssi/%{name}_dssi/%{name}_dssi_gtk
+%{_libdir}/dssi/%{name}_dssi/%{name}_dssi_ui
 
 #-----------------------------------------------------------------------------
 
@@ -97,6 +101,9 @@ hosts.
 %prep
 %autosetup -p1 -n %{name}-%{version}
 
+# Fix FSF address
+sed -i 's/51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA/31 Milk Street, # 960789, Boston, MA 02196, USA/g' COPYING
+
 
 %build
 autoreconf -vfi
@@ -109,12 +116,18 @@ export LDFLAGS="%{ldflags} -lX11"
 	--with-lv2 \
 	--with-oss \
 	--with-nsm \
-	--without-pandoc
+	--with-pandoc
 
 %make_build
 
 
 %install
 %make_install
+
+%if 0
+# Install the english man page
+mkdir -p %{buildroot}%{_mandir}/man1/
+install -m 0644 man/%{name}.1 %{buildroot}%{_mandir}/man1/
+%endif
 
 %find_lang %{name}
