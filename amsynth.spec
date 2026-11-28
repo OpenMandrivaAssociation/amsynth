@@ -15,17 +15,30 @@ BuildRequires:	gettext
 BuildRequires:	intltool
 BuildRequires:	libtool-base
 BuildRequires:	make
+# pandoc is ExclusiveArch x86_64 znver1, so other arches ship without man pages
+%ifarch x86_64 znver1
 BuildRequires:	pandoc
+%endif
 BuildRequires:	slibtool
 BuildRequires:	alsa-oss-devel
 BuildRequires:	pkgconfig(alsa)
 BuildRequires:	pkgconfig(dssi)
+BuildRequires:	pkgconfig(freetype2)
 BuildRequires:	pkgconfig(gtk+-2.0) >= 2.20.0
 BuildRequires:	pkgconfig(gtkmm-2.4) >= 2.6.0
 BuildRequires:	pkgconfig(jack)
 BuildRequires:	pkgconfig(liblash)
 BuildRequires:	pkgconfig(liblo)
+BuildRequires:	pkgconfig(libpng)
 BuildRequires:	pkgconfig(lv2)
+BuildRequires:	pkgconfig(x11)
+BuildRequires:	pkgconfig(xcomposite)
+BuildRequires:	pkgconfig(xcursor)
+BuildRequires:	pkgconfig(xext)
+BuildRequires:	pkgconfig(xinerama)
+BuildRequires:	pkgconfig(xrandr)
+BuildRequires:	pkgconfig(xrender)
+BuildRequires:	pkgconfig(zlib)
 
 %description
 Amsynth is a standalone polyphonic subtractive synthesizer. It supports OSS,
@@ -49,16 +62,18 @@ o Lot of presets.
 %{_datadir}/appdata/*.metainfo.xml
 %{_iconsdir}/hicolor/*/apps/%{name}.png
 %{_iconsdir}/hicolor/scalable/apps/%{name}.svg
+%ifarch x86_64 znver1
 %{_mandir}/man1/%{name}.1*
 %{_mandir}/de/man1/%{name}.1*
 %{_mandir}/fr/man1/%{name}.1*
+%endif
 
 #-----------------------------------------------------------------------------
 
 %package dssi
 Summary:	Amsynth DSSI synthesizer plugin
 Group:		Sound
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name} = %{EVRD}
 
 %description dssi
 This is the DSSI synthesizer plugin of amsynth, which can be used with DSSI
@@ -73,7 +88,7 @@ hosts like qtractor, ghostess, rosegarden and others.
 %package plugin-lv2
 Summary:	Amsynth LV2 synthesizer plugin
 Group:		Sound
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name} = %{EVRD}
 
 %description plugin-lv2
 This is the LV2 synthesizer plugin of amsynth, which can be used with LV2
@@ -116,7 +131,11 @@ export LDFLAGS="%{ldflags} -lX11"
 	--with-lv2 \
 	--with-oss \
 	--with-nsm \
+%ifarch x86_64 znver1
 	--with-pandoc
+%else
+	--without-pandoc
+%endif
 
 %make_build
 
